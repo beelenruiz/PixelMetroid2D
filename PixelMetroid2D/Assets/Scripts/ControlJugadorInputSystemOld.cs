@@ -2,15 +2,33 @@ using UnityEngine;
 
 public class ControlJugadorInputSystemOld : MonoBehaviour
 {
+    // public se puede cambiar en tiempo de diseño private solo aqui
+    public float velocidad;
+
+    private Rigidbody2D fisica;
+    private float entradaX;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        // obtengo el componente Rigidbody del player para modificar su linearVelocity
+        fisica = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        
+        // sabemos si el jugador ha pulsado a o d
+        entradaX = Input.GetAxis("Horizontal");
+
+        fisica.linearVelocity = new Vector2(entradaX * velocidad, fisica.linearVelocity.y);
     }
+
+
+    //Update is called once per frame
+    //void Update()
+    //{
+    //    Vector2 position = transform.position;
+    //    position.x = position.x + 0.1f;
+    //    transform.position = position;
+    //}
 }
