@@ -20,7 +20,12 @@ public class ControlJugadorInputSystemOld : MonoBehaviour
         // sabemos si el jugador ha pulsado a o d
         entradaX = Input.GetAxis("Horizontal");
 
-        fisica.linearVelocity = new Vector2(entradaX * velocidad, fisica.linearVelocity.y);
+        if (fisica != null)
+        {
+            fisica.linearVelocity = new Vector2(entradaX * velocidad, fisica.linearVelocity.y);
+        }
+        else
+            Debug.LogError("El GameObject no tiene asignado un componente RigidBody2D que es necesario para moverlo");
     }
 
 
