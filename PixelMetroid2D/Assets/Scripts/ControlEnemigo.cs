@@ -47,4 +47,12 @@ public class ControlEnemigo : MonoBehaviour
 
         fisica.MovePosition(Vector2.MoveTowards(fisica.position, posicionObjetivo, velocidad * Time.deltaTime));
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Player")) return;
+
+        if (collision.gameObject.TryGetComponent(out MovimientoJugador jugador))
+            jugador.ReaparecerJugador();
+    }
 }

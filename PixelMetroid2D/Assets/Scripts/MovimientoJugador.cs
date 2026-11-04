@@ -14,9 +14,11 @@ public class MovimientoJugador : MonoBehaviour
 
     [Header("Salto")]
     [SerializeField] private InputActionReference accionSaltar;
-
     public float fuerzaImpulso = 5f;
     [SerializeField] private LayerMask capaSuelo;
+
+    [Header("Reparicion")]
+    [SerializeField] private Transform spawnPoint;
 
     private Rigidbody2D fisica;
     private SpriteRenderer renderizador;
@@ -138,5 +140,19 @@ public class MovimientoJugador : MonoBehaviour
             renderizador.flipX = false;
         else if (fisica.linearVelocity.x < 0)
             renderizador.flipX = true;
+    }
+
+    public void ReaparecerJugador()
+    {
+        if (spawnPoint == null)
+        {
+            Debug.Log("Asigna un SpawnPoint al objeto jugador", this);
+            enabled = false;
+            return;
+        }
+
+
+        fisica.position = (Vector2)spawnPoint.position;
+        fisica.linearVelocity = Vector2.zero;
     }
 }
