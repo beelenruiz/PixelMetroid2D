@@ -40,10 +40,14 @@ public class MovimientoJugador : MonoBehaviour
     [SerializeField, Min(0.01f)] private float segundosVulnerable = 1f;
 
     [Header("Tiempo")]
-    private float tiempoInicio;
-    private float tiempoReal;
     [SerializeField, Min(1)] private int tiempoLimiteNivel = 100;
     [SerializeField] private int tiempoLimite;
+    private float tiempoInicio;
+    private float tiempoReal;
+
+    [Header("Canvas")]
+    [SerializeField] private Canvas canvasInterfaz;
+    private ControlHUD hud;
 
 
     // se ejecuta antes que start
@@ -66,6 +70,8 @@ public class MovimientoJugador : MonoBehaviour
             Debug.LogError("El jugador no tiene asignado el objeto Sprite Renderer.");
 
         tiempoInicio = Time.time;
+
+        InicializaHud();
     }
 
 
@@ -81,10 +87,32 @@ public class MovimientoJugador : MonoBehaviour
         AnimarJugador();
     }
 
+
+    private void InicializaHud()
+    {
+        if (canvasInterfaz != null)
+            hud = canvasInterfaz.GetComponent<ControlHUD>();
+        else
+            Debug.LogError("Asigna el objeto Canvas con el componente ControlHUD al atributo Canvas del Jugador.");
+
+        if (hud != null)
+        {
+            hud.SetVidas(vidas);
+            hud.SetTiempo(tiempoLimiteNivel);
+        }
+        else
+            Debug.LogError("Asigna el objeto Canvas con el componente ControlHUD al atributo Canvas del Jugador.");
+    }
+
     private void ComprobarFinJuegoTiempo()
     {
         tiempoReal = Time.time - tiempoInicio;
         tiempoLimite = Mathf.FloorToInt(tiempoReal);
+
+        int segundosRestantes = Mathf.CeilToInt(tiempoLimiteNivel - tiempoReal);
+        hud.SetTiempo(segundosRestantes);
+
+        hud.SetPowerUp(GameObject.FindGameObjectsWithTag("PowerUp").Length);
 
         if (tiempoLimite >= tiempoLimiteNivel)
         {
@@ -213,6 +241,8 @@ public class MovimientoJugador : MonoBehaviour
     {
         vulnerable = false;
         vidas--;
+
+        hud.SetVidas(vidas);
 
         if (renderizador != null)
         {

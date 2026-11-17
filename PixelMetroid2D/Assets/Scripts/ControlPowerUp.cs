@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ControlPowerUp : MonoBehaviour
 {
-    [SerializeField, Range(1, 10)] private float cantidad = 2;
+    [SerializeField, Range(1, 10)] private int cantidad = 2;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -10,8 +10,9 @@ public class ControlPowerUp : MonoBehaviour
 
         if (collision.gameObject.TryGetComponent( out MovimientoJugador jugador))
         {
-            // llamr el metodo publico que incrementa la puntuacion
             Destroy(gameObject);
+            // llamar el metodo publico que incrementa la puntuacion
+            jugador.IncrementarPuntos(cantidad);
         } else
         {
             Debug.LogError("El objeto Player necesita un componente MovimientoJugador.");

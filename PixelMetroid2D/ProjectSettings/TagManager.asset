@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - PowerUp
   layers:
   - Default
   - TransparentFX
@@ -41,11 +42,11 @@ TagManager:
   - name: Background
     uniqueID: 2766579207
     locked: 0
-  - name: Default
-    uniqueID: 0
-    locked: 0
   - name: Tilemap
     uniqueID: 2493243667
+    locked: 0
+  - name: Default
+    uniqueID: 0
     locked: 0
   m_RenderingLayers:
   - Default
