@@ -1,6 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 // lo añade solo
 [RequireComponent (typeof(Rigidbody2D))]
@@ -41,13 +42,20 @@ public class MovimientoJugador : MonoBehaviour
 
     [Header("Tiempo")]
     [SerializeField, Min(1)] private int tiempoLimiteNivel = 100;
-    [SerializeField] private int tiempoLimite;
+    [SerializeField] private int tiempoEmpleado;
     private float tiempoInicio;
     private float tiempoReal;
 
     [Header("Canvas")]
     [SerializeField] private Canvas canvasInterfaz;
     private ControlHUD hud;
+
+    private ControlDatosJuego controlDatosJuego;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip saltoSonido;
+    [SerializeField] private AudioClip vidasSonido;
+    private AudioSource efectoSonido;
 
 
     // se ejecuta antes que start
@@ -58,6 +66,8 @@ public class MovimientoJugador : MonoBehaviour
         renderizador = GetComponent<SpriteRenderer>();
 
         animador = GetComponent<Animator>();
+
+        efectoSonido = GetComponent<AudioSource>();
     }
 
 
@@ -70,6 +80,12 @@ public class MovimientoJugador : MonoBehaviour
             Debug.LogError("El jugador no tiene asignado el objeto Sprite Renderer.");
 
         tiempoInicio = Time.time;
+
+        controlDatosJuego = ControlDatosJuego.Instancia;
+        if (controlDatosJuego == null)
+            Debug.LogError("Añade Datos Juego al nivel");
+        else
+            controlDatosJuego.ReiniciarPartida();
 
         InicializaHud();
     }
@@ -107,14 +123,14 @@ public class MovimientoJugador : MonoBehaviour
     private void ComprobarFinJuegoTiempo()
     {
         tiempoReal = Time.time - tiempoInicio;
-        tiempoLimite = Mathf.FloorToInt(tiempoReal);
+        tiempoEmpleado = Mathf.FloorToInt(tiempoReal);
 
         int segundosRestantes = Mathf.CeilToInt(tiempoLimiteNivel - tiempoReal);
         hud.SetTiempo(segundosRestantes);
 
         hud.SetPowerUp(GameObject.FindGameObjectsWithTag("PowerUp").Length);
 
-        if (tiempoLimite >= tiempoLimiteNivel)
+        if (tiempoEmpleado >= tiempoLimiteNivel)
         {
             FinJuego();
             return;
@@ -200,6 +216,9 @@ public class MovimientoJugador : MonoBehaviour
         if (saltoPendiente)
         {
             fisica.AddForce(Vector2.up * fuerzaImpulso, ForceMode2D.Impulse);
+
+            if (saltoSonido != null)
+                efectoSonido.PlayOneShot(saltoSonido);
         }
 
         saltoPendiente = false;
@@ -242,6 +261,9 @@ public class MovimientoJugador : MonoBehaviour
         vulnerable = false;
         vidas--;
 
+        if (vidasSonido != null)
+            efectoSonido.PlayOneShot(vidasSonido);
+
         hud.SetVidas(vidas);
 
         if (renderizador != null)
@@ -266,7 +288,25 @@ public class MovimientoJugador : MonoBehaviour
 
     private void FinJuego()
     {
-        Debug.Log("Juego finalizado.");
-        gameObject.SetActive(false);
+        if (controlDatosJuego == null)
+        {
+            Debug.LogError("Falta el objeto Contro Datos Juego para poder guardar el resultado de la partida.", this);
+            return;
+        }
+
+        controlDatosJuego.GuardarResultado(false, 0);
+        SceneManager.LoadScene("FinNivel");
+    }
+
+    public void Victoria()
+    {
+        puntuacion = vidas * 100 + Mathf.Max(0, tiempoLimiteNivel - tiempoEmpleado);
+
+        saltoPendiente = false;
+        fisica.linearVelocity = Vector2.zero;
+
+        controlDatosJuego.GuardarResultado(true, puntuacion);
+
+        SceneManager.LoadScene("FinNivel");
     }
 }
