@@ -36,6 +36,7 @@ public class MovimientoJugador : MonoBehaviour
     [Header("Salud")]
     [SerializeField] private int vidas = 3;
     public int Vidas => vidas;
+    public bool EsVulnerable => vulnerable;
     private Color colorOriginal;
     private bool vulnerable = true;
     [SerializeField, Min(0.01f)] private float segundosVulnerable = 1f;
@@ -300,7 +301,7 @@ public class MovimientoJugador : MonoBehaviour
 
     public void Victoria()
     {
-        puntuacion = vidas * 100 + Mathf.Max(0, tiempoLimiteNivel - tiempoEmpleado);
+        puntuacion += vidas * 100 + Mathf.Max(0, tiempoLimiteNivel - tiempoEmpleado);
 
         saltoPendiente = false;
         fisica.linearVelocity = Vector2.zero;
