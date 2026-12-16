@@ -14,13 +14,22 @@ public class MovimientoJugador : MonoBehaviour
 
     [SerializeField] private InputActionReference accionMover;
 
+
     [Header("Salto")]
     [SerializeField] private InputActionReference accionSaltar;
     public float fuerzaImpulso = 5f;
     [SerializeField] private LayerMask capaSuelo;
 
+
     [Header("Reparicion")]
     [SerializeField] private Transform spawnPoint;
+
+
+    [Header("Doble salto (llave)")]
+    private bool dobleSaltoActivo = false;
+    private bool saltoExtraDisponible = false;
+    private float finDobleSalto;
+    [SerializeField] private Color colorDobleSalto = Color.purple;
 
     private Rigidbody2D fisica;
     private SpriteRenderer renderizador;
@@ -149,10 +158,37 @@ public class MovimientoJugador : MonoBehaviour
         //dibujar el rayo desde la posicion del jugador hacia abajo 1 unidad
         Debug.DrawRay(transform.position, Vector2.down * longitudRaycast, colorRayo);
 
-        if (accionSaltar.action.WasPressedThisFrame() && estaTocandoSuelo)
+        if (dobleSaltoActivo && Time.time >= finDobleSalto)
         {
-            saltoPendiente = true;
+            dobleSaltoActivo = false;
+            if (renderizador != null && vulnerable) renderizador.color = colorOriginal;
         }
+
+        if (estaTocandoSuelo)
+        {
+            saltoExtraDisponible = true;
+        }
+
+        if (accionSaltar.action.WasPressedThisFrame())
+        {
+            if (estaTocandoSuelo)
+            {
+                saltoPendiente = true;
+            }
+            else if (dobleSaltoActivo && saltoExtraDisponible)
+            {
+                saltoPendiente = true;
+                saltoExtraDisponible = false;
+            }
+        }
+    }
+
+    public void DobleSalto(float segundos)
+    {
+        dobleSaltoActivo = true;
+        finDobleSalto = Time.time + segundos;
+
+        if (renderizador != null) renderizador.color = colorDobleSalto;
     }
 
     private void AnimarJugador()
