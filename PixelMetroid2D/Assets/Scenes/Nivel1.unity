@@ -3254,6 +3254,33 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ee2d3ac70aae2eb49bd232fe1ca40a61, type: 3}
+--- !u!1 &696372641 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6624239542763963895, guid: 6b014f89f95a8b14e9cad45f9a5e4b86, type: 3}
+  m_PrefabInstance: {fileID: 4612221567969226202}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &696372644
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696372641}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6ac70ba462850514e903fe292b5832f7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &727536219
 GameObject:
   m_ObjectHideFlags: 0
@@ -27430,6 +27457,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 755753252246134865, guid: 6b014f89f95a8b14e9cad45f9a5e4b86, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 666c7c980071042078b367ca20e72f46, type: 3}
     - target: {fileID: 1873018450184332815, guid: 6b014f89f95a8b14e9cad45f9a5e4b86, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -27440,12 +27471,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8886856626038189045, guid: 6b014f89f95a8b14e9cad45f9a5e4b86, type: 3}
       propertyPath: m_Name
-      value: CangrejoSaltador
+      value: PulpoSaltador
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6624239542763963895, guid: 6b014f89f95a8b14e9cad45f9a5e4b86, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 696372644}
   m_SourcePrefab: {fileID: 100100000, guid: 6b014f89f95a8b14e9cad45f9a5e4b86, type: 3}
 --- !u!1001 &6443331017169693245
 PrefabInstance:
